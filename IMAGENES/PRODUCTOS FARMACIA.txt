@@ -1,0 +1,85 @@
+CUIDADO PERSONAL
+1. Shampoo precio: S/15 la unidad y caja: S/120, nombre de la imagen: shampoo, descripción: Producto formulado para limpiar y cuidar el cabello, ayudando a mantenerlo fresco, suave y saludable para el uso diario.
+
+2. Acondicionador precio: S/16 la unidad y caja: S/125, nombre de la imagen: acondicionador, descripción: Ayuda a hidratar y suavizar el cabello, facilitando el peinado y reduciendo el frizz para una mejor apariencia capilar.
+
+3. Jabón corporal precio: S/4 la unidad y caja: S/45, nombre de la imagen: jabon_corporal, descripción: Jabón de uso diario diseñado para limpiar la piel, brindando frescura, suavidad y protección corporal.
+
+4. Desodorante precio: S/12 la unidad y caja: S/100, nombre de la imagen: desodorante, descripción: Producto que ayuda a controlar el mal olor y mantener una sensación de frescura durante todo el día.
+
+5. Pasta dental precio: S/8 la unidad y caja: S/80, nombre de la imagen: pasta_dental, descripción: Pasta dental formulada para ayudar a limpiar los dientes, proteger contra las caries y mantener un aliento fresco.
+
+6. Cepillo dental precio: S/5 la unidad y caja: S/55, nombre de la imagen: cepillo_dental, descripción: Cepillo diseñado para una limpieza efectiva de los dientes y encías, ayudando a mantener una buena salud bucal.
+
+7. Enjuague bucal precio: S/14 la unidad y caja: S/110, nombre de la imagen: enjuague_bucal, descripción: Complemento de higiene oral que ayuda a combatir bacterias, refrescar el aliento y proteger las encías.
+
+8. Cremas hidratantes precio: S/18 la unidad y caja: S/140, nombre de la imagen: crema_hidratante, descripción: Cremas formuladas para hidratar y proteger la piel, ayudando a mantenerla suave y saludable.
+ CATEGORIA BEBES
+
+9. Pañales  ninet precio: S/60 , nombre de la imagen: panales, descripción: Pañales diseñados para brindar comodidad, absorción y protección al bebé durante el día y la noche.
+
+10. Toallitas húmedas precio: S/9 el paquete y caja: S/85, nombre de la imagen: toallitas_humedas, descripción: Toallitas suaves y húmedas ideales para limpiar delicadamente la piel del bebé y mantenerla fresca.
+
+11. Fórmula infantil precio: S/45 la unidad y caja: S/380, nombre de la imagen: formula_infantil, descripción: Fórmula nutricional diseñada para complementar la alimentación y el desarrollo saludable del bebé.
+
+12. Talco para bebé precio: S/10 la unidad y caja: S/90, nombre de la imagen: talco_bebe, descripción: Talco suave que ayuda a mantener la piel del bebé seca, fresca y protegida contra irritaciones.
+
+13. Biberones precio: S/20 la unidad y caja: S/160, nombre de la imagen: biberones, descripción: Biberones prácticos y seguros diseñados para facilitar la alimentación diaria del bebé.
+
+14. Chupón precio: S/8 la unidad y caja: S/70, nombre de la imagen: chupon, descripción: Accesorio para bebé diseñado para brindar tranquilidad y confort en diferentes momentos del día.
+
+15. Shampoo para bebé precio: S/14 la unidad y caja: S/115, nombre de la imagen: shampoo_bebe, descripción: Shampoo suave formulado especialmente para limpiar delicadamente el cabello y cuero cabelludo del bebé.
+
+16. Cremas antipañalitis precio: S/16 la unidad y caja: S/130, nombre de la imagen: crema_antipanalitis, descripción: Cremas protectoras que ayudan a prevenir y aliviar irritaciones causadas por el uso del pañal.
+
+
+MEDICAMENTOS
+17. Paracetamol 500 mg GF Tabletas precio: S/5 la unidad y tablero: S/60, nombre de la imagen: paracetamol, descripción: Tabletas de Paracetamol 500 mg GF Tabletas utilizadas para aliviar dolores leves y moderados, además de ayudar a reducir la fiebre. Recomendado para dolor de cabeza, muscular, resfriados y malestar general.
+
+18. Ibuprofeno precio: S/6 la unidad y tablero: S/70, nombre de la imagen: ibuprofeno, descripción: Antiinflamatorio y analgésico utilizado para aliviar dolores musculares, inflamaciones, fiebre y molestias corporales leves a moderadas.
+
+19. Naproxeno precio: S/7 la unidad y tablero: S/75, nombre de la imagen: naproxeno, descripción: Medicamento recomendado para reducir inflamaciones y aliviar dolores articulares, musculares, menstruales y otros malestares corporales.
+
+20. Antigripales precio: S/4 la unidad y tablero: S/50, nombre de la imagen: antigripales, descripción: Ayudan a aliviar síntomas de gripe y resfriado como congestión nasal, dolor de cabeza, fiebre y malestar general.
+
+21. Jarabes para la tos precio: S/18 la unidad y caja: S/95, nombre de la imagen: jarabe_tos, descripción: Jarabes formulados para aliviar la tos seca o con flema, ayudando a mejorar la respiración y disminuir la irritación de la garganta.
+
+22. Antialérgicos precio: S/8 la unidad y tablero: S/85, nombre de la imagen: antialergicos, descripción: Medicamentos utilizados para aliviar síntomas de alergias como estornudos, picazón, congestión nasal y enrojecimiento.
+
+23. Antiácidos precio: S/3 la unidad y tablero: S/40, nombre de la imagen: antiacidos, descripción: Ayudan a reducir la acidez estomacal, el reflujo y la sensación de ardor causada por problemas digestivos.
+
+24. Sales de rehidratación precio: S/2 la unidad y caja: S/30, nombre de la imagen: sales_rehidratacion, descripción: Solución oral recomendada para prevenir y tratar la deshidratación causada por diarrea, vómitos o pérdida de líquidos.
+
+25. Pomadas precio: S/10 la unidad y caja: S/120, nombre de la imagen: pomadas, descripción: Productos de uso tópico utilizados para aliviar dolores musculares, irritaciones, golpes, inflamaciones y molestias en la piel.
+
+ VITAMINAS Y SUMPLENTO
+25. Vitamina C precio: S/12 la unidad y caja: S/110, nombre de la imagen: vitamina_c, descripción: Tabletas de Vitamina C utilizadas para fortalecer el sistema inmunológico y ayudar a prevenir resfriados y enfermedades comunes. Recomendado para complementar la alimentación diaria y mejorar las defensas del organismo.
+
+26. Multivitamínicos precio: S/25 la unidad y caja: S/210, nombre de la imagen: multivitaminicos, descripción: Multivitamínicos formulados para aportar vitaminas y minerales esenciales que ayudan a mejorar la energía, el rendimiento físico y el bienestar general del cuerpo.
+
+27. Omega 3 precio: S/30 la unidad y caja: S/260, nombre de la imagen: omega_3, descripción: Cápsulas de Omega 3 recomendadas para contribuir al cuidado del corazón, la memoria y la salud cardiovascular, ayudando también al funcionamiento cerebral.
+
+28. Colágeno precio: S/28 la unidad y caja: S/240, nombre de la imagen: colageno, descripción: Suplemento de Colágeno utilizado para fortalecer articulaciones, piel, uñas y cabello, ayudando a mantener una apariencia saludable y juvenil.
+
+29. Magnesio precio: S/20 la unidad y caja: S/180, nombre de la imagen: magnesio, descripción: Tabletas de Magnesio recomendadas para apoyar el funcionamiento muscular y nervioso, ayudando a reducir el cansancio y mejorar el bienestar físico.
+
+30. Proteína precio: S/85 la unidad y caja: S/700, nombre de la imagen: proteina, descripción: Suplemento de Proteína diseñado para apoyar el desarrollo muscular, la recuperación física y el rendimiento deportivo en entrenamientos diarios.
+
+31. Zinc precio: S/15 la unidad y caja: S/130, nombre de la imagen: zinc, descripción: Suplemento de Zinc utilizado para fortalecer las defensas del organismo y contribuir al cuidado de la piel y el sistema inmune.
+
+32. Hierro precio: S/14 la unidad y caja: S/120, nombre de la imagen: hierro, descripción: Tabletas de Hierro recomendadas para ayudar a prevenir y tratar niveles bajos de hierro, apoyando la producción adecuada de glóbulos rojos.
+
+ HIGIENE 
+33. Alcohol medicinal precio: S/6 la unidad y caja: S/65, nombre de la imagen: alcohol_medicinal, descripción: Alcohol medicinal utilizado para limpieza y desinfección de heridas, superficies y materiales de uso diario, ayudando a eliminar bacterias y gérmenes.
+
+34. Alcohol en gel precio: S/8 la unidad y caja: S/75, nombre de la imagen: alcohol_gel, descripción: Alcohol en gel formulado para eliminar bacterias y mantener las manos limpias y protegidas sin necesidad de agua.
+
+35. Mascarillas precio: S/1 la unidad y caja: S/40, nombre de la imagen: mascarillas, descripción: Mascarillas de protección utilizadas para ayudar a reducir la exposición a bacterias, partículas y agentes contaminantes del ambiente.
+
+36. Guantes precio: S/2 el par y caja: S/55, nombre de la imagen: guantes, descripción: Guantes desechables diseñados para brindar protección e higiene en actividades domésticas, laborales y de cuidado personal.
+
+37. Papel higiénico precio: S/3 la unidad y paquete: S/35, nombre de la imagen: papel_higienico, descripción: Papel higiénico suave y resistente diseñado para brindar comodidad e higiene en el uso diario del hogar y oficinas.
+
+38. Toallas húmedas precio: S/9 el paquete y caja: S/85, nombre de la imagen: toallas_humedas, descripción: Toallitas húmedas formuladas para una limpieza rápida y refrescante, ideales para el cuidado personal y la higiene diaria.
+
+39. Desinfectantes precio: S/10 la unidad y caja: S/95, nombre de la imagen: desinfectantes, descripción: Desinfectantes utilizados para eliminar bacterias y virus en superficies, ayudando a mantener ambientes limpios, seguros e higiénicos.

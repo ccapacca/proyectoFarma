@@ -1,0 +1,106 @@
+================================================================================
+  PROYECTO 1 — FARMACIA UNIVERSAL (Laravel 12)
+  Guión técnico para entrevista
+================================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+QUÉ ES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Sistema de gestión de farmacia construido con Laravel 12. Permite a
+administradores gestionar pedidos, productos y clientes, e incluye un módulo
+de inteligencia artificial que analiza automáticamente cada pedido en cuanto
+se confirma, enviando los datos a un pipeline de agentes IA externos y
+mostrando los resultados (extracción, análisis, insights) en el panel admin.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TECNOLOGÍAS USADAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Backend:
+  - PHP 8.2
+  - Laravel 12 (framework principal)
+  - Laravel Queues (jobs asíncronos con reintentos exponenciales)
+  - Eloquent ORM + MariaDB (puerto 3007)
+  - GuzzleHTTP (comunicación HTTP con el pipeline FastAPI)
+  - Resend PHP (envío de emails transaccionales)
+  - MercadoPago SDK (pagos)
+  - Intervention Image (manejo de imágenes de productos)
+
+Frontend:
+  - Blade Templates (motor de vistas)
+  - Tailwind CSS (utilidades de estilos)
+  - Alpine.js (interactividad: drag-and-drop, modales, polling, tabs)
+  - Vanilla JS (fetch para pooling de estado de análisis en tiempo real)
+
+DevOps / Tooling:
+  - Composer (gestión de dependencias)
+  - PHPUnit + Mockery (testing)
+  - Laravel Pail (logs en tiempo real)
+  - Laravel Pint (linting)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ARCHIVOS CLAVE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. app/Jobs/AnalyzeSalesWithAgentsJob.php
+   → Job que se dispara al confirmar un pedido. Serializa la orden a JSON,
+     llama al endpoint /agentes/analizar-json del pipeline FastAPI vía HTTP,
+     persiste el resultado (extraccion_json, analisis_json, insights_json)
+     en la tabla sales_analysis. Implementa ShouldBeUnique para evitar
+     duplicados, timeout de 300s y backoff exponencial (30s → 120s).
+
+2. app/Http/Controllers/Admin/AnalysisManualController.php
+   → Controlador del módulo de análisis manual. Gestiona upload de PDFs,
+     paginación con filtro por fuente, stats con caché (60s), top
+     medicamentos calculados desde extraccion_json, y descarga de resultados
+     como JSON.
+
+3. resources/views/admin/analisis-manual/index.blade.php
+   → Vista del dashboard IA. Dashboard con 4 KPIs, gráfico de tendencia
+     7 días, top medicamentos con barras, tabla paginada con badges de
+     estado. Alpine.js maneja drag-and-drop de PDF, spinner de carga, modal
+     con tabs (Extracción / Análisis / Insights) y polling automático cada
+     5s para análisis en curso.
+
+4. app/Models/SalesAnalysis.php
+   → Modelo Eloquent para la tabla sales_analysis. Almacena los tres bloques
+     JSON del pipeline (extraccion, analisis, insights) y el ciclo de vida
+     del análisis (pending → extracted / error).
+
+5. app/Services/EmailService.php
+   → Servicio de notificaciones. Envía alerta al admin cuando un análisis
+     se completa exitosamente o cuando el job agota todos los reintentos.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REQUISITOS DEL PUESTO QUE CUMPLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Integración con APIs de LLMs  → Consume el pipeline FastAPI que internamente
+                                   usa Groq + CrewAI. El job construye el
+                                   payload JSON y procesa la respuesta
+                                   estructurada (extraccion, analisis, insights).
+
+✓ Sistemas distribuidos          → Laravel Queue con jobs únicos, reintentos
+                                   exponenciales, timeout configurado y hook
+                                   failed() para manejo de fallos totales.
+
+✓ Git/GitHub                     → Proyecto versionado, estructura estándar
+                                   Laravel con .gitignore, scripts de setup
+                                   reproducible en composer.json.
+
+✗ Python / CrewAI / Prompt Eng   → Este proyecto es PHP. La IA vive en el
+                                   Proyecto 2. Aquí está la capa de consumo.
+
+✗ ChromaDB/RAG                   → Ídem, en Proyecto 2.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+GUIÓN PARA EXPLICAR (entrevista — máximo 5 frases)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+"Farmacia Universal es un sistema de gestión en Laravel 12 que incluye un módulo
+de inteligencia artificial integrado al flujo de ventas. Cuando un cliente
+confirma un pedido, se dispara automáticamente un job asíncrono que serializa
+la orden y la envía vía HTTP a un microservicio FastAPI con agentes de IA.
+Ese microservicio procesa los datos con tres agentes CrewAI en secuencia:
+extractor, analizador y estratega de negocio, usando Groq como LLM.
+Los resultados vuelven estructurados en JSON y se persisten en la base de datos,
+donde el admin los visualiza en un dashboard con KPIs, tendencias y un modal
+detallado por análisis."
+
+================================================================================

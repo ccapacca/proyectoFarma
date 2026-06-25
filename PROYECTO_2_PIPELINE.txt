@@ -1,0 +1,165 @@
+================================================================================
+  PROYECTO 2 — DOC INTELLIGENCE PIPELINE (FastAPI + CrewAI + Groq)
+  Guión técnico para entrevista
+================================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+QUÉ ES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Microservicio de inteligencia documental construido en Python/FastAPI que
+procesa boletas de farmacia mediante un pipeline de tres agentes IA orquestados
+con CrewAI. Expone una API REST que acepta PDFs o JSON con datos de órdenes,
+los procesa con OCR (pdfplumber), clasificación, extracción estructurada,
+análisis de ventas e insights de negocio con búsqueda vectorial en ChromaDB,
+y persiste los resultados en SQLite y en MySQL (sincronización con Laravel).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TECNOLOGÍAS USADAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Core:
+  - Python 3.x
+  - FastAPI + Uvicorn (servidor ASGI, auto-reload, ThreadPoolExecutor)
+  - Pydantic v2 (esquemas y validación)
+
+IA Agéntica:
+  - CrewAI >= 0.80.0  (orquestador multi-agente, Process.sequential)
+  - Groq >= 0.11.0    (LLM: llama-3.3-70b-versatile vía API)
+  - LiteLLM           (capa de abstracción para llamadas a Groq desde CrewAI)
+
+RAG / Vectorial:
+  - ChromaDB >= 0.4.0 (base de datos vectorial, búsqueda semántica)
+  - scikit-learn       (TF-IDF como fallback offline para embeddings)
+
+OCR / Documentos:
+  - pdfplumber         (extracción de texto de PDFs, regex sobre tablas)
+  - ReportLab          (generación de PDFs de prueba)
+
+Bases de datos:
+  - SQLite             (almacén local del pipeline / histórico Streamlit)
+  - PyMySQL            (bridge de escritura/lectura hacia MySQL de Laravel)
+
+Otras:
+  - python-dotenv      (gestión de variables de entorno)
+  - numpy              (operaciones vectoriales)
+  - python-multipart   (upload de archivos multipart/form-data)
+
+Extras (producción / opcionales):
+  - LangGraph          (orquestación con grafos de estado, ver graph_langgraph.py)
+  - Anthropic SDK      (extractor alternativo a Groq)
+  - AWS Textract + Bedrock + Redshift + pgvector (entorno cloud)
+  - Streamlit          (app de demo analítica)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ARCHIVOS CLAVE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. main.py
+   → Punto de entrada FastAPI. Define los endpoints /extract, /agentes/analizar
+     y /agentes/analizar-json. Maneja autenticación por API key en header,
+     CORS para localhost, ejecución de CrewAI en ThreadPoolExecutor para no
+     bloquear el event loop async, y doble persistencia (SQLite + MySQL).
+
+2. src/agents/crew_manager.py
+   → Orquestador CrewAI. Instancia los tres agentes e implementa
+     procesar_boleta_con_streaming() que ejecuta cada agente en su propio
+     Crew (Process.sequential) con step_callback para streaming de progreso.
+     Incluye un patch de litellm para eliminar cache_breakpoint incompatible
+     con Groq.
+
+3. src/agents/extractor_agent.py
+   → Agente 1: Extractor. LLM: groq/llama-3.3-70b-versatile, temperatura 0.1.
+     Prompt de extracción de boletas peruanas con esquema JSON estricto
+     (medicamentos, IGV, totales, cliente, fecha). Ingeniería de prompt con
+     reglas de normalización de nombres.
+
+4. src/agents/analyzer_agent.py
+   → Agente 2: Analizador. Temperatura 0.2. Recibe el JSON del extractor más
+     contexto del inventario por categoría. Genera resumen ejecutivo con
+     top_medicamentos, alertas_stock_bajo, ingresos_por_categoria y márgenes.
+
+5. src/agents/insights_agent.py
+   → Agente 3: Estratega. Temperatura 0.4. Enriquece con búsqueda vectorial
+     en ChromaDB (antibióticos, antiinflamatorios, medicamentos con bajo
+     stock) y genera recomendaciones de reabastecimiento, bundling,
+     cross-selling y ajustes de precio con scripts para vendedores.
+
+6. src/pipeline.py
+   → Pipeline heurístico de referencia offline. Flujo completo:
+     OCR → Clasificador → Extracción con reintentos y feedback →
+     PII masking → Validación → Ruteo → Indexado RAG en ChromaDB.
+     Implementa self-consistency (N muestras LLM) cuando está disponible.
+
+7. src/mysql_bridge.py
+   → Puente bidireccional con MySQL de Laravel. guardar_en_mysql() escribe
+     resultados del pipeline en sales_analysis con source='manual_pipeline'.
+     sync_mysql_to_sqlite() sincroniza datos de Laravel hacia el SQLite local
+     para la interfaz analítica. Puerto 3007 (no estándar).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REQUISITOS DEL PUESTO — ANÁLISIS DETALLADO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Dominio de Python — SÍ
+  Todo el proyecto está en Python: FastAPI, agentes, OCR, RAG, bases de datos.
+  Uso de asyncio, ThreadPoolExecutor, dataclasses, type hints estrictos,
+  context managers, manejo de excepciones, decoradores.
+
+✓ Frameworks IA Agéntica (CrewAI) — SÍ
+  CrewAI >= 0.80.0 en producción. Tres agentes con roles, goals y backstories
+  definidos. Orquestación secuencial con Crew + Process.sequential.
+  step_callback para streaming de eventos intermedios de los agentes.
+  Clase CrewManager que encapsula el ciclo de vida completo del pipeline
+  multi-agente.
+
+✓ Frameworks IA Agéntica (LangGraph) — SÍ (en src/graph_langgraph.py)
+  Implementación alternativa del loop extracción/validación como grafo de
+  estados LangGraph. Diseñado para el entorno AWS Step Functions en producción.
+
+✓ APIs de LLMs comerciales (Groq) — SÍ
+  Los tres agentes usan groq/llama-3.3-70b-versatile vía API key. Temperatura
+  diferenciada por agente (0.1 extractor / 0.2 analizador / 0.4 estratega).
+  Patch de LiteLLM para compatibilidad con Groq (eliminación de
+  cache_breakpoint no soportado). Anthropic SDK también integrado como
+  extractor alternativo.
+
+✓ Prompt Engineering — SÍ
+  Prompts estructurados en cada Task de CrewAI:
+    - Extractor: esquema JSON estricto con reglas de normalización de nombres
+      farmacéuticos, instrucción "Solo JSON, sin texto adicional".
+    - Analizador: contexto dinámico inyectado desde inventario por categoría,
+      reglas de umbral de stock (< 50 uds).
+    - Estratega: contexto enriquecido con resultados de búsqueda vectorial
+      ChromaDB en tiempo real (antibióticos, antiinflamatorios, bajo stock).
+    - Loop de re-prompting en pipeline.py: si la extracción falla validación,
+      re-construye el prompt con feedback específico de los errores.
+
+✓ Git/GitHub — SÍ
+  Proyecto versionado con .gitignore, .env.example, estructura modular
+  (src/, schemas/, static/), separación clara de entornos (offline/cloud).
+
+✓ ChromaDB / RAG — SÍ
+  ChromaDB >= 0.4.0 como base de datos vectorial. MedicationVectorStore
+  (src/vector_store.py) indexa el catálogo de medicamentos. El Agente
+  Estratega realiza búsquedas semánticas en tiempo real antes de generar
+  recomendaciones. Pipeline.py indexa chunks de documentos procesados para
+  QA posterior vía QAAgent. Fallback a TF-IDF (scikit-learn) en modo offline.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+GUIÓN PARA EXPLICAR (entrevista — máximo 8 frases)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+"El Doc Intelligence Pipeline es un microservicio en Python y FastAPI que
+procesa boletas de farmacia con tres agentes CrewAI orquestados en secuencia.
+El LLM que usan los tres agentes es llama-3.3-70b-versatile de Groq, con
+temperatura calibrada por agente: 0.1 para el extractor de datos, 0.2 para
+el análisis de ventas y 0.4 para el estratega de recomendaciones.
+Cada agente tiene su propio prompt con esquema JSON estricto y reglas de
+dominio farmacéutico: normalización de nombres de medicamentos peruanos,
+umbrales de stock, y scripts de cross-selling para vendedores.
+El agente de insights no trabaja solo con el output del analizador, sino que
+enriquece su contexto realizando búsquedas semánticas en ChromaDB sobre el
+catálogo de medicamentos antes de generar las recomendaciones.
+El pipeline incluye además un loop de re-prompting automático: si la
+extracción no supera la validación de confianza, reconstruye el prompt con el
+feedback de errores específicos y reintenta.
+Los resultados se persisten en SQLite localmente y se sincronizan vía bridge
+hacia el MySQL de la aplicación Laravel."
+
+================================================================================
